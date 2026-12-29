@@ -2,7 +2,8 @@ name: AVS Android APK
 
 on:
 push:
-branches: [main]
+branches:
+- main
 workflow_dispatch:
 
 jobs:
@@ -10,24 +11,24 @@ build:
 runs-on: ubuntu-latest
 
 steps:
-  - name: Kodlari indir
+  - name: Checkout
     uses: actions/checkout@v4
 
-  - name: Flutter kur
+  - name: Install Flutter
     uses: subosito/flutter-action@v2
     with:
       channel: stable
 
-  - name: Android projesini hazirla
+  - name: Create Android project
     run: flutter create --project-name avs_yonetim --platforms=android --org com.avs.yonetim .
 
-  - name: Paketleri yukle
+  - name: Get packages
     run: flutter pub get
 
-  - name: APK olustur
+  - name: Build APK
     run: flutter build apk --release
 
-  - name: APK dosyasini kaydet
+  - name: Upload APK
     uses: actions/upload-artifact@v4
     with:
       name: AVS-Yonetim-APK
